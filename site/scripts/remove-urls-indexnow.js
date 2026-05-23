@@ -6,16 +6,25 @@
 const https = require('https');
 
 // Your IndexNow API key (should match the file in /public/)
-const API_KEY = 'YOUR_INDEXNOW_KEY'; // Replace with your actual key
+const API_KEY = '2fd1ad9e7c044fdaab90931cf2a6de09'; // Replace with your actual key
 
 // List of deleted URLs that need to be deindexed
 const DELETED_URLS = [
-  'https://disposalgrid.com/old-page-1',
-  'https://disposalgrid.com/old-page-2',
-  // Add all your deleted URLs here
+  'https://www.disposalgrid.com/dispose-of/electronics/on/',
+  'https://www.disposalgrid.com/dispose-of/paint-solvents/on/',
+  'https://www.disposalgrid.com/dispose-of/mattresses/on/',
+  'https://www.disposalgrid.com/dispose-of/batteries/on/',
+  'https://www.disposalgrid.com/dispose-of/motor-oil/on/',
+  'https://www.disposalgrid.com/dispose-of/tires/on/',
+  'https://www.disposalgrid.com/dispose-of/prescription-drugs/on/',
+  'https://www.disposalgrid.com/dispose-of/propane-tanks/on/',
+  'https://www.disposalgrid.com/dispose-of/medical-sharps/on/',
+  'https://www.disposalgrid.com/dispose-of/appliances/on/',
+  'https://www.disposalgrid.com/dispose-of/chemicals/on/',
+  'https://www.disposalgrid.com/dispose-of/fire-extinguishers/on/',
 ];
 
-const HOST = 'disposalgrid.com';
+const HOST = 'www.disposalgrid.com';
 
 /**
  * Submit deleted URLs to IndexNow
