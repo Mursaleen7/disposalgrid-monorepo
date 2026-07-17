@@ -26,6 +26,9 @@ export type { NavbarProps } from "./ui/navbar";
 export { Footer } from "./ui/footer";
 export type { FooterProps } from "./ui/footer";
 
+export { RubiconNowHeader } from "./ui/rubicon-now-header";
+export { RubiconNowFooter } from "./ui/rubicon-now-footer";
+
 export { Logo } from "./ui/logo";
 
 // ─── Search ───

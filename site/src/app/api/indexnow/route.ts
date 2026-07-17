@@ -13,8 +13,8 @@ async function generateUrls() {
   urls.push({ url: BASE_URL, priority: 1.0 });
   urls.push({ url: `${BASE_URL}/materials`, priority: 0.9 });
   urls.push({ url: `${BASE_URL}/search`, priority: 0.8 });
-  urls.push({ url: `${BASE_URL}/events`, priority: 0.8 });
-  urls.push({ url: `${BASE_URL}/business`, priority: 0.7 });
+  urls.push({ url: `${BASE_URL}/blog`, priority: 0.8 });
+  urls.push({ url: `${BASE_URL}/about`, priority: 0.7 });
 
   // Material pages
   const materials = [
@@ -89,6 +89,7 @@ async function generateUrls() {
   }
 
   // Events
+  /*
   try {
     const { data: events, error } = await supabase
       .from('events')
@@ -98,7 +99,7 @@ async function generateUrls() {
     if (events && !error) {
       for (const evt of events) {
         urls.push({
-          url: `${BASE_URL}/events/${evt.event_id}`,
+          url: `${BASE_URL}/blog/${evt.event_id}`,
           priority: 0.8,
         });
       }
@@ -106,6 +107,7 @@ async function generateUrls() {
   } catch (error) {
     console.error('Error fetching events for IndexNow:', error);
   }
+  */
 
   return urls;
 }

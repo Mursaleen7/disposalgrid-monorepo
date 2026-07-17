@@ -5,6 +5,7 @@ export interface MaterialData {
   federalLaw: string;
   acceptedMaterials: string[];
   nationalTakeBackPrograms: string;
+  image?: string;
 }
 
 export const materialsData: Record<string, MaterialData> = {
@@ -22,7 +23,8 @@ export const materialsData: Record<string, MaterialData> = {
       "VCRs, DVD players, and gaming consoles",
       "Cell phones and smart devices"
     ],
-    nationalTakeBackPrograms: "Several major retailers and manufacturers offer national take-back programs. Best Buy allows customers to drop off up to three electronics per day per household at most stores, regardless of where they were purchased. Staples and Office Depot offer similar recycling services for office technology. Additionally, Apple, Dell, and HP have mail-in programs or in-store drop-offs for their branded products. Network carriers like AT&T, Verizon, and T-Mobile frequently accept old phones for recycling or trade-in credit."
+    nationalTakeBackPrograms: "Several major retailers and manufacturers offer national take-back programs. Best Buy allows customers to drop off up to three electronics per day per household at most stores, regardless of where they were purchased. Staples and Office Depot offer similar recycling services for office technology. Additionally, Apple, Dell, and HP have mail-in programs or in-store drop-offs for their branded products. Network carriers like AT&T, Verizon, and T-Mobile frequently accept old phones for recycling or trade-in credit.",
+    image: "https://images.unsplash.com/photo-1550009158-9ebf6e250400?w=1600&q=80&fit=crop"
   },
   "paint-solvents": {
     slug: "paint-solvents",
@@ -37,7 +39,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Paint thinners and mineral spirits",
       "Rust preventatives and sealers"
     ],
-    nationalTakeBackPrograms: "The most prominent national program is PaintCare, which operates in states with active paint stewardship laws. PaintCare sets up drop-off locations at hardware stores, paint retail stores, and solid waste facilities. Residents can drop off leftover architectural paint for free. If you are not in a PaintCare state, big-box retailers like Lowe's or The Home Depot occasionally host take-back events, but daily drop-offs are typically handled by municipal Household Hazardous Waste (HHW) facilities."
+    nationalTakeBackPrograms: "The most prominent national program is PaintCare, which operates in states with active paint stewardship laws. PaintCare sets up drop-off locations at hardware stores, paint retail stores, and solid waste facilities. Residents can drop off leftover architectural paint for free. If you are not in a PaintCare state, big-box retailers like Lowe's or The Home Depot occasionally host take-back events, but daily drop-offs are typically handled by municipal Household Hazardous Waste (HHW) facilities.",
+    image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1600&q=80&fit=crop"
   },
   mattresses: {
     slug: "mattresses",
@@ -51,7 +54,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Box springs and foundations",
       "Futon mattresses (must detach from frame)"
     ],
-    nationalTakeBackPrograms: "The Mattress Recycling Council operates the 'Bye Bye Mattress' program, providing thousands of drop-off locations and collection events in participating states. Nationally, many retailers like Mattress Firm offer haul-away and recycling services for a fee when delivering a new mattress. Charities such as the Salvation Army or Habitat for Humanity ReStore may accept gently used mattresses free of rips, stains, or bed bugs, though acceptance policies vary heavily by local branch."
+    nationalTakeBackPrograms: "The Mattress Recycling Council operates the 'Bye Bye Mattress' program, providing thousands of drop-off locations and collection events in participating states. Nationally, many retailers like Mattress Firm offer haul-away and recycling services for a fee when delivering a new mattress. Charities such as the Salvation Army or Habitat for Humanity ReStore may accept gently used mattresses free of rips, stains, or bed bugs, though acceptance policies vary heavily by local branch.",
+    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1600&q=80&fit=crop"
   },
   tires: {
     slug: "tires",
@@ -65,7 +69,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Agricultural and tractor tires",
       "Bicycle tires and inner tubes"
     ],
-    nationalTakeBackPrograms: "There are few free 'take-back' programs for tires, as disposal almost always incurs a processing fee. National auto centers and tire retailers, such as Discount Tire, Firestone, and Walmart Auto Care Centers, will accept old tires for recycling when you purchase new ones, charging a mandatory state fee (usually $1 to $5 per tire). If you are looking to dispose of tires without a purchase, these same retailers or your local municipal solid waste facility will typically accept them for a small drop-off fee."
+    nationalTakeBackPrograms: "There are few free 'take-back' programs for tires, as disposal almost always incurs a processing fee. National auto centers and tire retailers, such as Discount Tire, Firestone, and Walmart Auto Care Centers, will accept old tires for recycling when you purchase new ones, charging a mandatory state fee (usually $1 to $5 per tire). If you are looking to dispose of tires without a purchase, these same retailers or your local municipal solid waste facility will typically accept them for a small drop-off fee.",
+    image: "https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=1600&q=80&fit=crop"
   },
   batteries: {
     slug: "batteries",
@@ -80,7 +85,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Button cell batteries (watch/hearing aid)",
       "Lead-acid (automotive) batteries"
     ],
-    nationalTakeBackPrograms: "Call2Recycle is the premier national program for rechargeable battery recycling, offering tens of thousands of drop-off bins at retailers like The Home Depot, Lowe's, and Staples. These locations accept rechargeable batteries (Li-ion, Ni-Cd) and cell phones for free. For automotive batteries, retailers like AutoZone, Advance Auto Parts, and O'Reilly Auto Parts accept core returns and old batteries for free, often providing a store credit or gift card as an incentive."
+    nationalTakeBackPrograms: "Call2Recycle is the premier national program for rechargeable battery recycling, offering tens of thousands of drop-off bins at retailers like The Home Depot, Lowe's, and Staples. These locations accept rechargeable batteries (Li-ion, Ni-Cd) and cell phones for free. For automotive batteries, retailers like AutoZone, Advance Auto Parts, and O'Reilly Auto Parts accept core returns and old batteries for free, often providing a store credit or gift card as an incentive.",
+    image: "https://images.unsplash.com/photo-1611075380536-e179e832d2c1?w=1600&q=80&fit=crop"
   },
   "motor-oil": {
     slug: "motor-oil",
@@ -95,7 +101,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Gear oil",
       "Used oil filters"
     ],
-    nationalTakeBackPrograms: "The automotive industry offers widespread national take-back programs. Major retailers like AutoZone, Advance Auto Parts, O'Reilly Auto Parts, and Walmart Tire & Lube Express generally accept used motor oil for free (typically capped at 5 gallons per visit per person). Ensure the oil is stored in a clean, leak-proof container and is not mixed with antifreeze, water, or other solvents, as contaminated oil will be rejected by these locations."
+    nationalTakeBackPrograms: "The automotive industry offers widespread national take-back programs. Major retailers like AutoZone, Advance Auto Parts, O'Reilly Auto Parts, and Walmart Tire & Lube Express generally accept used motor oil for free (typically capped at 5 gallons per visit per person). Ensure the oil is stored in a clean, leak-proof container and is not mixed with antifreeze, water, or other solvents, as contaminated oil will be rejected by these locations.",
+    image: "https://images.unsplash.com/photo-1615900119312-2acd3a71f3ef?w=1600&q=80&fit=crop"
   },
   "light-bulbs": {
     slug: "light-bulbs",
@@ -110,7 +117,8 @@ export const materialsData: Record<string, MaterialData> = {
       "LED bulbs",
       "Halogen and incandescent bulbs"
     ],
-    nationalTakeBackPrograms: "For residential CFLs, major retailers like Lowe's and The Home Depot offer free drop-off recycling bins near the store entrance. However, these bins typically do not accept long fluorescent tubes due to breakage risks. For fluorescent tubes and large volumes of commercial lamps, specialized mail-back programs (like those sold by Waste Management or Grainger) provide pre-paid shipping boxes. Local HHW events remain the best option for residential fluorescent tube disposal."
+    nationalTakeBackPrograms: "For residential CFLs, major retailers like Lowe's and The Home Depot offer free drop-off recycling bins near the store entrance. However, these bins typically do not accept long fluorescent tubes due to breakage risks. For fluorescent tubes and large volumes of commercial lamps, specialized mail-back programs (like those sold by Waste Management or Grainger) provide pre-paid shipping boxes. Local HHW events remain the best option for residential fluorescent tube disposal.",
+    image: "https://images.unsplash.com/photo-1512413913426-3041935bf769?w=1600&q=80&fit=crop"
   },
   "prescription-drugs": {
     slug: "prescription-drugs",
@@ -125,7 +133,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Medicated ointments and lotions",
       "Inhalers (requires special handling)"
     ],
-    nationalTakeBackPrograms: "The DEA hosts 'National Prescription Drug Take Back Day' biannually (typically April and October) at thousands of locations nationwide. Year-round, major retail pharmacy chains like Walgreens and CVS have installed secure drop-boxes in thousands of their locations. You can anonymously drop off solid medications; liquid medications must be kept in sealed containers. Sharps (needles) and illicit drugs are strictly prohibited in these bins."
+    nationalTakeBackPrograms: "The DEA hosts 'National Prescription Drug Take Back Day' biannually (typically April and October) at thousands of locations nationwide. Year-round, major retail pharmacy chains like Walgreens and CVS have installed secure drop-boxes in thousands of their locations. You can anonymously drop off solid medications; liquid medications must be kept in sealed containers. Sharps (needles) and illicit drugs are strictly prohibited in these bins.",
+    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1600&q=80&fit=crop"
   },
   chemicals: {
     slug: "chemicals",
@@ -140,7 +149,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Aerosol sprays (if not entirely empty)",
       "Photographic chemicals"
     ],
-    nationalTakeBackPrograms: "Due to the extreme volatility and liability of chemical waste, there are virtually no retail-based national take-back programs for household chemicals. Disposal must be handled through municipal Household Hazardous Waste (HHW) facilities or recurring county collection events. These facilities employ trained chemists who can properly segregate incompatible chemicals (like keeping bleach away from ammonia to prevent toxic gas) and package them for safe incineration or neutralization."
+    nationalTakeBackPrograms: "Due to the extreme volatility and liability of chemical waste, there are virtually no retail-based national take-back programs for household chemicals. Disposal must be handled through municipal Household Hazardous Waste (HHW) facilities or recurring county collection events. These facilities employ trained chemists who can properly segregate incompatible chemicals (like keeping bleach away from ammonia to prevent toxic gas) and package them for safe incineration or neutralization.",
+    image: "https://images.unsplash.com/photo-1603554869550-9c60eecab3b6?w=1600&q=80&fit=crop"
   },
   appliances: {
     slug: "appliances",
@@ -155,7 +165,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Ovens, stoves, and ranges",
       "Water heaters and furnaces"
     ],
-    nationalTakeBackPrograms: "Appliance disposal is heavily supported by utility companies through the EPA's Responsible Appliance Disposal (RAD) program. Many local energy providers offer free pickup and a cash rebate (e.g., $50) for turning in old, inefficient working refrigerators. Nationally, major retailers like Best Buy, The Home Depot, and Lowe's offer haul-away services for a nominal fee when delivering a new appliance. Local scrap metal yards will often accept non-refrigerant appliances for free or pay you scrap value."
+    nationalTakeBackPrograms: "Appliance disposal is heavily supported by utility companies through the EPA's Responsible Appliance Disposal (RAD) program. Many local energy providers offer free pickup and a cash rebate (e.g., $50) for turning in old, inefficient working refrigerators. Nationally, major retailers like Best Buy, The Home Depot, and Lowe's offer haul-away services for a nominal fee when delivering a new appliance. Local scrap metal yards will often accept non-refrigerant appliances for free or pay you scrap value.",
+    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600&q=80&fit=crop"
   },
   "medical-sharps": {
     slug: "medical-sharps",
@@ -170,7 +181,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Connection needles",
       "Scalpels and razor blades"
     ],
-    nationalTakeBackPrograms: "Retail pharmacies generally do not accept sharps in their drug drop-boxes due to puncture risks. The safest national option is the use of FDA-cleared mail-back programs. Companies like Sharps Compliance or Stericycle sell complete kits that include a biohazard container and a pre-paid return shipping box approved by the USPS. Some local health departments or police stations maintain secure sharps kiosks. Alternatively, many states allow sharps to be sealed in heavy-duty plastic bottles (like laundry detergent jugs) and labeled 'DO NOT RECYCLE' before trashing, though this is heavily location-dependent."
+    nationalTakeBackPrograms: "Retail pharmacies generally do not accept sharps in their drug drop-boxes due to puncture risks. The safest national option is the use of FDA-cleared mail-back programs. Companies like Sharps Compliance or Stericycle sell complete kits that include a biohazard container and a pre-paid return shipping box approved by the USPS. Some local health departments or police stations maintain secure sharps kiosks. Alternatively, many states allow sharps to be sealed in heavy-duty plastic bottles (like laundry detergent jugs) and labeled 'DO NOT RECYCLE' before trashing, though this is heavily location-dependent.",
+    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1600&q=80&fit=crop"
   },
   "fire-extinguishers": {
     slug: "fire-extinguishers",
@@ -185,7 +197,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Purple K (dry chemical)",
       "Empty depressurized cylinders"
     ],
-    nationalTakeBackPrograms: "There is no single national retailer that takes back fire extinguishers. Your best option is to contact local fire equipment dealers or fire protection companies; they frequently accept old extinguishers to bleed off pressure and recycle the steel/aluminum cylinders. Some local fire departments will accept them, but policies vary widely. If the gauge reads completely empty (zero pressure), some scrap metal yards will accept the cylinder if the valve head is completely removed."
+    nationalTakeBackPrograms: "There is no single national retailer that takes back fire extinguishers. Your best option is to contact local fire equipment dealers or fire protection companies; they frequently accept old extinguishers to bleed off pressure and recycle the steel/aluminum cylinders. Some local fire departments will accept them, but policies vary widely. If the gauge reads completely empty (zero pressure), some scrap metal yards will accept the cylinder if the valve head is completely removed.",
+    image: "https://images.unsplash.com/photo-1543851508-3011ed87ee3b?w=1600&q=80&fit=crop"
   },
   "propane-tanks": {
     slug: "propane-tanks",
@@ -200,7 +213,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Helium balloon tanks",
       "Freon recovery cylinders"
     ],
-    nationalTakeBackPrograms: "For standard 20lb BBQ tanks, the easiest disposal method is utilizing a national tank exchange program like Blue Rhino or AmeriGas. You can leave an old, out-of-date tank beside the exchange cage at retailers like Walmart, The Home Depot, or convenience stores. The companies will retrieve it for refurbishment or safe recycling. For the small 1lb green camping cylinders, disposal is much harder; they must typically go to a municipal Household Hazardous Waste facility, though some national parks run localized collection programs."
+    nationalTakeBackPrograms: "For standard 20lb BBQ tanks, the easiest disposal method is utilizing a national tank exchange program like Blue Rhino or AmeriGas. You can leave an old, out-of-date tank beside the exchange cage at retailers like Walmart, The Home Depot, or convenience stores. The companies will retrieve it for refurbishment or safe recycling. For the small 1lb green camping cylinders, disposal is much harder; they must typically go to a municipal Household Hazardous Waste facility, though some national parks run localized collection programs.",
+    image: "https://images.unsplash.com/photo-1621251342371-bd3fc551a319?w=1600&q=80&fit=crop"
   },
   furniture: {
     slug: "furniture",
@@ -215,7 +229,8 @@ export const materialsData: Record<string, MaterialData> = {
       "Bed frames and headboards",
       "Patio furniture"
     ],
-    nationalTakeBackPrograms: "Furniture disposal relies heavily on local charities and bulky waste pickups rather than retail take-back programs. National charities like Habitat for Humanity ReStore, Goodwill, and the Salvation Army will often pick up gently used furniture directly from your home for free, providing a tax-deductible receipt. If the furniture is heavily damaged, stained, or torn, it will be rejected by charities. In those cases, you must utilize your city's 311 bulky item pickup service or hire a junk removal company."
+    nationalTakeBackPrograms: "Furniture disposal relies heavily on local charities and bulky waste pickups rather than retail take-back programs. National charities like Habitat for Humanity ReStore, Goodwill, and the Salvation Army will often pick up gently used furniture directly from your home for free, providing a tax-deductible receipt. If the furniture is heavily damaged, stained, or torn, it will be rejected by charities. In those cases, you must utilize your city's 311 bulky item pickup service or hire a junk removal company.",
+    image: "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=1600&q=80&fit=crop"
   },
   clothing: {
     slug: "clothing",
@@ -230,6 +245,7 @@ export const materialsData: Record<string, MaterialData> = {
       "Curtains and drapes",
       "Belts, hats, and accessories"
     ],
-    nationalTakeBackPrograms: "Many national apparel brands have implemented take-back programs. H&M and Zara offer recycling bins in their retail stores for any brand of clothing in any condition, often giving a discount voucher in return. Madewell offers a denim recycling program. Retold Recycling provides a mail-in bag service for a fee, accepting even torn or stained textiles which are then shredded for insulation or rags. Otherwise, charities like Goodwill or dedicated textile drop-boxes (like Planet Aid) are omnipresent nationwide."
+    nationalTakeBackPrograms: "Many national apparel brands have implemented take-back programs. H&M and Zara offer recycling bins in their retail stores for any brand of clothing in any condition, often giving a discount voucher in return. Madewell offers a denim recycling program. Retold Recycling provides a mail-in bag service for a fee, accepting even torn or stained textiles which are then shredded for insulation or rags. Otherwise, charities like Goodwill or dedicated textile drop-boxes (like Planet Aid) are omnipresent nationwide.",
+    image: "https://images.unsplash.com/photo-1528304270437-714a2d6fbb6b?w=1600&q=80&fit=crop"
   }
 };

@@ -39,6 +39,15 @@ function ChevronDownIcon({ className }: { className?: string }) {
   );
 }
 
+function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.3-4.3"/>
+    </svg>
+  );
+}
+
 function ArrowRightIcon({ className }: { className?: string }) {
   return (
     <svg className={className} width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -110,8 +119,7 @@ export function SearchBar({
   const searchTimeoutRef = useRef<NodeJS.Timeout>();
 
   const isLarge = variant === "large";
-  const pillHeight = isLarge ? "h-16" : "h-[52px]";
-  const ctaSize = isLarge ? "w-12 h-12" : "w-10 h-10";
+  const pillHeight = isLarge ? "h-[72px]" : "h-[52px]";
 
   // Fetch location suggestions with debounce
   useEffect(() => {
@@ -220,35 +228,40 @@ export function SearchBar({
       <div
         ref={pillRef}
         className={cn(
-          "flex items-center bg-white rounded-uber-pill border border-uber-gray-200 transition-all duration-uber-fast ease-uber focus-within:border-uber-black focus-within:scale-[1.01]",
+          "flex items-center bg-white border border-uber-gray-200 transition-all duration-uber-fast ease-uber focus-within:border-uber-black focus-within:scale-[1.01]",
+          isLarge ? "rounded-[36px] p-2 shadow-2xl" : "rounded-uber-pill",
           pillHeight
         )}
       >
-        <div className="relative flex items-center min-w-0 flex-1">
+        <div className="relative flex items-center min-w-0 flex-1 h-full">
           <button
             type="button"
             onClick={() => setMaterialDropdownOpen(!materialDropdownOpen)}
             className={cn(
-              "flex items-center gap-2 h-full px-5 text-left min-w-0 flex-1",
+              "flex items-center gap-2 h-full px-5 text-left min-w-0 flex-1 rounded-l-full hover:bg-uber-gray-50 transition-colors",
               isLarge ? "pl-6" : "pl-5"
             )}
           >
-            <CategoryIcon className="w-4 h-4 text-uber-gray-400 shrink-0" />
+            {isLarge ? (
+              <SearchIcon className="w-5 h-5 text-uber-gray-400 shrink-0" />
+            ) : (
+              <CategoryIcon className="w-4 h-4 text-uber-gray-400 shrink-0" />
+            )}
             <span
               className={cn(
                 "truncate",
                 selectedMaterialLabel
-                  ? "text-sm font-medium text-uber-black"
-                  : "text-sm text-uber-gray-400"
+                  ? (isLarge ? "text-[16px] md:text-[18px] font-medium text-uber-black" : "text-sm font-medium text-uber-black")
+                  : (isLarge ? "text-[16px] md:text-[18px] text-uber-gray-400" : "text-sm text-uber-gray-400")
               )}
             >
-              {selectedMaterialLabel || "What are you disposing?"}
+              {selectedMaterialLabel || (isLarge ? "What material? (e.g. Paint)" : "What are you disposing?")}
             </span>
-            <ChevronDownIcon className="w-3 h-3 text-uber-gray-400 shrink-0 ml-auto" />
+            {!isLarge && <ChevronDownIcon className="w-3 h-3 text-uber-gray-400 shrink-0 ml-auto" />}
           </button>
 
           {materialDropdownOpen && (
-             <div className="absolute top-full left-0 mt-2 w-full min-w-[240px] bg-uber-black rounded-uber-md py-2 z-[60] shadow-uber-card">
+             <div className="absolute top-[calc(100%+12px)] left-0 w-full min-w-[240px] bg-white rounded-2xl py-2 z-[60] shadow-[0_8px_30px_rgba(0,0,0,0.12)] max-h-[320px] overflow-y-auto border border-uber-gray-100 custom-scrollbar">
               {materials.map((opt) => (
                 <button
                   key={opt.value}
@@ -259,8 +272,8 @@ export function SearchBar({
                     handleMaterialSelect(opt);
                   }}
                   className={cn(
-                    "w-full text-left px-5 py-3 text-sm text-white hover:bg-uber-gray-800 transition-colors duration-uber-fast ease-uber",
-                    material === opt.value && "font-medium text-uber-green"
+                    "w-full text-left px-5 py-3 text-[15px] text-uber-black hover:bg-uber-gray-50 transition-colors duration-uber-fast ease-uber",
+                    material === opt.value && "font-medium text-rubicon-teal bg-uber-gray-50/50"
                   )}
                 >
                   {opt.label}
@@ -270,10 +283,10 @@ export function SearchBar({
           )}
         </div>
 
-        <div className="w-px h-8 bg-uber-gray-200 shrink-0" />
+        <div className={cn("w-px bg-uber-gray-200 shrink-0", isLarge ? "h-10" : "h-8")} />
 
-        <div className="relative flex items-center flex-1 min-w-0 px-4">
-          <LocationPinIcon className="w-4 h-4 text-uber-gray-400 shrink-0 mr-2" />
+        <div className="relative flex items-center flex-1 min-w-0 px-4 h-full rounded-r-full focus-within:bg-uber-gray-50 transition-colors">
+          <LocationPinIcon className={cn("text-uber-gray-400 shrink-0 mr-2", isLarge ? "w-5 h-5 ml-2" : "w-4 h-4")} />
           <input
             ref={locationInputRef}
             type="text"
@@ -289,14 +302,14 @@ export function SearchBar({
               // Delay closing to allow click events to fire
               setTimeout(() => setLocationDropdownOpen(false), 200);
             }}
-            placeholder="Your city or zip code"
-            className="flex-1 min-w-0 bg-transparent text-sm text-uber-black placeholder:text-uber-gray-400 outline-none"
+            placeholder={isLarge ? "Location (ZIP or City)" : "Your city or zip code"}
+            className={cn("flex-1 h-full min-w-0 bg-transparent text-uber-black placeholder:text-uber-gray-400 outline-none", isLarge ? "text-[16px] md:text-[18px]" : "text-sm")}
           />
 
           {locationDropdownOpen && locationSuggestions.length > 0 && (
-            <div className="absolute top-full left-0 mt-2 w-full min-w-[280px] bg-uber-black rounded-uber-md py-2 z-[60] shadow-uber-card">
+            <div className="absolute top-[calc(100%+12px)] left-0 w-full min-w-[280px] bg-white rounded-2xl py-2 z-[60] shadow-[0_8px_30px_rgba(0,0,0,0.12)] max-h-[320px] overflow-y-auto border border-uber-gray-100 custom-scrollbar">
               {isLoadingSuggestions ? (
-                <div className="px-5 py-3 text-sm text-uber-gray-400">
+                <div className="px-5 py-3 text-[15px] text-uber-gray-400">
                   Loading...
                 </div>
               ) : (
@@ -309,12 +322,12 @@ export function SearchBar({
                       e.preventDefault();
                       handleLocationSelect(suggestion);
                     }}
-                    className="w-full text-left px-5 py-3 text-sm text-white hover:bg-uber-gray-800 transition-colors duration-uber-fast ease-uber flex items-center gap-3"
+                    className="w-full text-left px-5 py-3 text-[15px] text-uber-black hover:bg-uber-gray-50 transition-colors duration-uber-fast ease-uber flex items-center gap-3"
                   >
                     <LocationPinIcon className="w-4 h-4 text-uber-gray-400 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <div className="truncate">{suggestion.label}</div>
-                      <div className="text-xs text-uber-gray-400 capitalize">{suggestion.type}</div>
+                      <div className="truncate font-medium">{suggestion.label}</div>
+                      <div className="text-[13px] text-uber-gray-500 capitalize">{suggestion.type}</div>
                     </div>
                   </button>
                 ))
@@ -323,17 +336,19 @@ export function SearchBar({
           )}
         </div>
 
-        <div className={cn("shrink-0", isLarge ? "pr-2" : "pr-1.5")}>
+        <div className={cn("shrink-0 h-full flex items-center", isLarge ? "pr-0" : "pr-1.5")}>
           <button
             type="button"
             onClick={handleSubmit}
             className={cn(
-              "flex items-center justify-center rounded-full bg-uber-black text-white hover:bg-uber-gray-800 transition-colors duration-uber-fast ease-uber",
-              ctaSize
+              "flex items-center justify-center transition-colors duration-uber-fast ease-uber",
+              isLarge
+                ? "h-full px-8 md:px-10 bg-rubicon-teal text-white hover:bg-rubicon-teal-light rounded-[28px] text-[16px] md:text-[17px] font-semibold"
+                : "w-10 h-10 rounded-full bg-uber-black text-white hover:bg-uber-gray-800"
             )}
             aria-label="Search"
           >
-            <ArrowRightIcon className="w-5 h-5" />
+            {isLarge ? "Find Drop-off" : <ArrowRightIcon className="w-5 h-5" />}
           </button>
         </div>
       </div>

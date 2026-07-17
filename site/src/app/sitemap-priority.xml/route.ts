@@ -24,7 +24,7 @@ export async function GET() {
   urls.push(urlEntry(`${BASE_URL}/`, '1.0', 'daily'));
   urls.push(urlEntry(`${BASE_URL}/search`, '0.9', 'always'));
   urls.push(urlEntry(`${BASE_URL}/materials`, '0.9', 'weekly'));
-  urls.push(urlEntry(`${BASE_URL}/events`, '0.8', 'daily'));
+  urls.push(urlEntry(`${BASE_URL}/blog`, '0.8', 'daily'));
   urls.push(urlEntry(`${BASE_URL}/dispose-of/electronics`, '0.9', 'weekly'));
   urls.push(urlEntry(`${BASE_URL}/dispose-of/batteries`, '0.9', 'weekly'));
   urls.push(urlEntry(`${BASE_URL}/dispose-of/paint-solvents`, '0.9', 'weekly'));

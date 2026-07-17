@@ -96,8 +96,7 @@ interface NavLink {
 
 const NAV_LINKS: NavLink[] = [
   { label: "Disposal Services", href: "/materials" },
-  { label: "HHW Events", href: "/events" },
-  { label: "For Businesses", href: "/business" },
+  { label: "Disposal Guides", href: "/blog" },
   { label: "About", href: "/about" },
 ];
 
@@ -114,7 +113,7 @@ export function Navbar({ alwaysBordered = false }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const isHomepage = pathname === "/";
+  const isHomepage = pathname === "/" || pathname.startsWith("/dispose-of") || pathname.startsWith("/compliance") || pathname.startsWith("/about");
 
   useEffect(() => {
     if (alwaysBordered) {
@@ -132,7 +131,7 @@ export function Navbar({ alwaysBordered = false }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [alwaysBordered]);
 
-  // On homepage: transparent with white text, scrolled = solid white with dark text
+  // On homepage and material pages: transparent with white text, scrolled = solid white with dark text
   // On other pages: always solid white with dark text
   const isTransparent = isHomepage && !scrolled;
 
@@ -177,32 +176,6 @@ export function Navbar({ alwaysBordered = false }: NavbarProps) {
 
           {/* ─── Right: Utility cluster ─── */}
           <div className="flex items-center gap-4">
-            {/* Search + User icons */}
-            <div className="hidden lg:flex items-center gap-3">
-              <button
-                className={cn(
-                  "flex items-center justify-center w-9 h-9 rounded-full transition-colors",
-                  isTransparent
-                    ? "text-white/80 hover:text-white hover:bg-white/10"
-                    : "text-uber-gray-500 hover:text-uber-black hover:bg-uber-gray-50"
-                )}
-                aria-label="Search"
-              >
-                <SearchIcon />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center justify-center w-9 h-9 rounded-full transition-colors",
-                  isTransparent
-                    ? "text-white/80 hover:text-white hover:bg-white/10"
-                    : "text-uber-gray-500 hover:text-uber-black hover:bg-uber-gray-50"
-                )}
-                aria-label="Account"
-              >
-                <UserIcon />
-              </button>
-            </div>
-
             {/* Get Support link */}
             <Link
               href="/support"

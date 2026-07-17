@@ -12,6 +12,8 @@ import {
   ArrowRight,
   Search,
 } from "lucide-react";
+import { SearchBar } from "@/components/ui/search-bar";
+import { NewsletterForm } from "@/components/ui/newsletter-form";
 
 /* ═══════════════════════════════════════════════
    RUBICON-STYLE HOMEPAGE — DisposalGrid
@@ -22,22 +24,19 @@ import {
 
 const ACCORDION_ITEMS = [
   {
-    id: "platform",
-    title: "One platform",
-    content:
-      "A single, unified platform that aggregates disposal locations, regulations, and events from every state and county in the US. No more searching across dozens of government websites.",
+    id: "echo",
+    title: "Find Any Material",
+    content: "From mattresses and tires to old paint and e-waste, we have the largest directory of disposal facilities in the US.",
   },
   {
-    id: "database",
-    title: "One database",
-    content:
-      "Over 15,000 verified disposal facilities sourced from EPA ECHO, Envirofacts, and 3,200+ municipal databases — updated weekly to ensure accuracy.",
+    id: "rcrainfo",
+    title: "Local HHW Events",
+    content: "Stay up to date with free Household Hazardous Waste collection events in your specific county.",
   },
   {
-    id: "search",
-    title: "One search",
-    content:
-      "Enter your material and location. Get instant results with verified hours, accepted items, fees, and directions — no guesswork, no phone calls.",
+    id: "diligence",
+    title: "Business Compliance Tools",
+    content: "EHS managers can run instant compliance checks on vendors using our premium EPA ECHO and RCRAInfo data.",
   },
 ];
 
@@ -46,24 +45,24 @@ const ACCORDION_ITEMS = [
 const SERVE_CARDS = [
   {
     icon: Building2,
-    title: "Households",
-    desc: "Find nearby drop-off points for electronics, paint, batteries, mattresses, and other hard-to-dispose items your regular trash service won't take.",
+    title: "Local Residents",
+    desc: "Find out exactly where to drop off tricky items like batteries, motor oil, and old TVs.",
     link: "/search",
-    linkText: "Household solutions",
+    linkText: "Search items",
   },
   {
     icon: Store,
-    title: "Businesses",
-    desc: "Compliance-ready disposal guidance for commercial waste streams. Locate permitted facilities that accept your materials at scale.",
-    link: "/business",
-    linkText: "Business solutions",
+    title: "Small Businesses",
+    desc: "Need to get rid of office furniture or commercial waste? Find local haulers and transfer stations.",
+    link: "/materials",
+    linkText: "Find facilities",
   },
   {
     icon: Truck,
-    title: "Municipalities",
-    desc: "List your facilities, promote HHW events, and ensure residents can find your services. Data integration via our open API.",
-    link: "/add-facility",
-    linkText: "Municipal partnerships",
+    title: "EHS Managers",
+    desc: "Run due diligence reports and verify vendor compliance using our federal data pipeline.",
+    link: "/compliance-check",
+    linkText: "Run audit",
   },
 ];
 
@@ -72,27 +71,27 @@ const SERVE_CARDS = [
 const BLOG_POSTS = [
   {
     category: "Recycling Guide",
-    date: "April 28, 2026",
-    title: "The Complete Guide to E-Waste Recycling in 2026",
-    slug: "/blog/e-waste-recycling-guide-2026",
+    date: "June 7, 2026",
+    title: "The Ultimate Guide to Mattress Disposal in the US",
+    slug: "/blog/mattress-disposal",
+    image:
+      "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&h=400&fit=crop",
+  },
+  {
+    category: "Hazardous Waste",
+    date: "May 22, 2026",
+    title: "E-Waste Recycling Laws: What You Need to Know",
+    slug: "/blog/e-waste-recycling-2026",
+    image:
+      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop",
+  },
+  {
+    category: "Hazardous Waste",
+    date: "May 10, 2026",
+    title: "How to Safely Dispose of Paint and Solvents at Home",
+    slug: "/blog/safe-paint-disposal-guide",
     image:
       "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop",
-  },
-  {
-    category: "Sustainability",
-    date: "April 22, 2026",
-    title: "How Circular Economy Principles Are Reshaping Waste Management",
-    slug: "/blog/circular-economy-waste-management",
-    image:
-      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=400&fit=crop",
-  },
-  {
-    category: "Community",
-    date: "April 15, 2026",
-    title: "Why Your County's HHW Events Matter More Than You Think",
-    slug: "/blog/county-hhw-events-importance",
-    image:
-      "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600&h=400&fit=crop",
   },
 ];
 
@@ -155,70 +154,31 @@ export default function HomePage() {
           {/* Overline */}
           <motion.span
             variants={fadeUp}
-            className="rubicon-overline text-white/70 mb-6 block"
+            className="rubicon-overline text-white/60 mb-6 block tracking-[0.2em] text-[11px]"
           >
-            WASTE, RECYCLING, AND SUSTAINABILITY
+            ENVIRONMENTAL DATA INFRASTRUCTURE
           </motion.span>
 
           {/* Headline */}
           <motion.h1
             variants={fadeUp}
-            className="text-[40px] md:text-[56px] lg:text-[68px] font-light text-white leading-[1.05] tracking-[-1.5px] mb-8"
+            className="text-[40px] md:text-[56px] lg:text-[68px] font-medium text-white leading-[1.05] tracking-[-1.5px] mb-8"
           >
-            National Hazardous Waste & <br className="hidden md:block" />
-            Material Disposal Directory.
+            Find exactly where to dispose <br className="hidden md:block" />
+            of anything, anywhere.
           </motion.h1>
 
           {/* Massive Search Bar */}
-          <motion.form
+          <motion.div
             variants={fadeUp}
-            action="/search"
-            className="w-full max-w-[850px] mx-auto bg-white rounded-[24px] md:rounded-full flex flex-col md:flex-row items-center p-2 shadow-2xl mt-8 md:mt-12"
+            className="w-full max-w-[850px] mx-auto mt-8 md:mt-12 rounded-uber-pill"
           >
-            <div className="flex-1 flex items-center px-4 md:px-6 w-full h-14 md:h-16">
-              <Search className="text-uber-gray-400 w-[22px] h-[22px] shrink-0" />
-              <input
-                type="text"
-                name="q"
-                placeholder="What material? (e.g. Paint, E-waste)"
-                className="w-full bg-transparent border-none outline-none text-uber-black text-[16px] md:text-[18px] ml-4 placeholder:text-uber-gray-400 h-full"
-              />
-            </div>
-            
-            <div className="hidden md:block w-[1px] h-10 bg-uber-gray-200 shrink-0" />
-            <div className="md:hidden w-[calc(100%-32px)] mx-auto h-[1px] bg-uber-gray-100 shrink-0" />
-            
-            <div className="flex-1 flex items-center px-4 md:px-6 w-full h-14 md:h-16">
-              <svg className="text-uber-gray-400 w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <input
-                type="text"
-                name="loc"
-                placeholder="Location (ZIP or City)"
-                className="w-full bg-transparent border-none outline-none text-uber-black text-[16px] md:text-[18px] ml-4 placeholder:text-uber-gray-400 h-full"
-              />
-            </div>
-            
-            <button
-              type="submit"
-              className="bg-rubicon-teal hover:bg-rubicon-teal-light transition-colors text-white px-8 md:px-12 h-14 md:h-16 w-full md:w-auto rounded-[18px] md:rounded-full text-[16px] md:text-[17px] font-semibold shrink-0 mt-2 md:mt-0 md:ml-2 flex items-center justify-center"
-            >
-              Find Drop-off
-            </button>
-          </motion.form>
+            <SearchBar variant="large" />
+
+          </motion.div>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
-        >
-          <div className="w-[1px] h-[60px] bg-gradient-to-b from-white/40 to-transparent" />
-        </motion.div>
+
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -236,30 +196,25 @@ export default function HomePage() {
           >
             {/* Left: Overline + Heading */}
             <motion.div variants={fadeUp}>
-              <span className="rubicon-overline text-rubicon-teal-accent mb-5 block">
+              <span className="rubicon-overline text-rubicon-teal-accent mb-6 block tracking-[0.15em] text-[11px]">
                 WHAT WE DO
               </span>
-              <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-bold text-rubicon-teal leading-[1.1] tracking-[-1px]">
-                Comprehensive waste disposal guidance for every material,
-                everywhere.
+              <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-rubicon-teal leading-[1.1] tracking-[-1px]">
+                The largest directory of waste and recycling facilities in the US.
               </h2>
             </motion.div>
 
             {/* Right: Body copy */}
-            <motion.div variants={fadeUp} className="lg:pt-14">
-              <p className="text-[17px] text-uber-gray-600 leading-[1.8] mb-6">
-                DisposalGrid is the nation&apos;s most complete directory of
-                verified disposal locations. We aggregate data from the EPA,
-                state environmental agencies, and over 3,200 municipal
-                databases to give you one simple answer to a frustrating
-                question: <em>&quot;Where do I take this?&quot;</em>
-              </p>
-              <p className="text-[17px] text-uber-gray-600 leading-[1.8]">
-                From hazardous household chemicals to electronics, mattresses,
-                tires, and beyond — we cover the materials your regular trash
-                service won&apos;t accept, with verified hours, fees, and
-                directions for every facility.
-              </p>
+            <motion.div variants={fadeUp} className="lg:pt-14 relative">
+              <div className="absolute left-0 top-14 bottom-0 w-[1px] bg-gradient-to-b from-rubicon-teal-accent/30 to-transparent hidden lg:block" />
+              <div className="lg:pl-8">
+                <p className="text-[17px] text-uber-gray-500 leading-[1.8] mb-6 font-light">
+                  DisposalGrid is built to help Americans properly dispose of difficult items. We aggregate data from thousands of municipal and private facilities to give you complete visibility into where your waste can go.
+                </p>
+                <p className="text-[17px] text-uber-gray-500 leading-[1.8] font-light">
+                  Whether you're cleaning out your garage or managing commercial waste, find exactly which facilities accept your materials, their hours, and drop-off instructions.
+                </p>
+              </div>
             </motion.div>
           </motion.div>
         </div>
@@ -280,15 +235,15 @@ export default function HomePage() {
           >
             {/* Left: Heading + CTA */}
             <motion.div variants={fadeUp}>
-              <span className="rubicon-overline text-white/50 mb-5 block">
+              <span className="rubicon-overline text-white/50 mb-6 block tracking-[0.15em] text-[11px]">
                 HOW WE DO IT
               </span>
-              <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-bold text-white leading-[1.1] tracking-[-1px] mb-8">
+              <h2 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-white leading-[1.1] tracking-[-1px] mb-10">
                 Everything you need. One search away.
               </h2>
               <Link
                 href="/search"
-                className="rubicon-pill rubicon-pill-solid"
+                className="rubicon-pill rubicon-pill-solid shadow-xl shadow-black/10"
               >
                 Get Started
               </Link>
@@ -301,32 +256,33 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.id}
-                    className="border-t border-white/15 last:border-b"
+                    className="border-t border-white/10 last:border-b"
                   >
                     <button
                       onClick={() =>
                         setOpenAccordion(isOpen ? null : item.id)
                       }
-                      className={`w-full flex items-center justify-between py-6 text-left transition-colors ${
+                      className={`w-full flex items-center justify-between py-7 text-left transition-colors group ${
                         isOpen ? "rubicon-accordion-open" : ""
                       }`}
                     >
-                      <span className="text-[20px] md:text-[22px] font-semibold text-white">
+                      <span className="text-[20px] md:text-[22px] font-medium text-white group-hover:text-white/80 transition-colors">
                         {item.title}
                       </span>
                       <ChevronDown
-                        size={22}
-                        className={`rubicon-caret text-white/60 transition-transform duration-300 shrink-0 ml-4 ${
+                        size={20}
+                        strokeWidth={1.5}
+                        className={`rubicon-caret text-white/40 transition-transform duration-300 shrink-0 ml-4 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                     <div
                       className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        isOpen ? "max-h-[200px] pb-6" : "max-h-0"
+                        isOpen ? "max-h-[200px] pb-7" : "max-h-0"
                       }`}
                     >
-                      <p className="text-[16px] text-white/60 leading-[1.7] max-w-[480px]">
+                      <p className="text-[16px] text-white/60 leading-[1.7] max-w-[480px] font-light">
                         {item.content}
                       </p>
                     </div>
@@ -366,30 +322,30 @@ export default function HomePage() {
                   <motion.div
                     key={card.title}
                     variants={fadeUp}
-                    className="bg-white rounded-2xl p-8 md:p-10 flex flex-col"
+                    className="bg-white rounded-2xl p-8 md:p-10 flex flex-col hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-500 border border-black/[0.03]"
                   >
                     {/* Icon */}
-                    <div className="w-14 h-14 rounded-xl bg-rubicon-gray flex items-center justify-center mb-6">
+                    <div className="w-14 h-14 rounded-xl bg-rubicon-gray flex items-center justify-center mb-8">
                       <Icon
-                        size={28}
-                        strokeWidth={1.5}
+                        size={24}
+                        strokeWidth={1.25}
                         className="text-rubicon-teal"
                       />
                     </div>
 
-                    <h3 className="text-[22px] font-bold text-rubicon-teal mb-3">
+                    <h3 className="text-[22px] font-medium text-rubicon-teal mb-3">
                       {card.title}
                     </h3>
-                    <p className="text-[15px] text-uber-gray-500 leading-[1.7] mb-6 flex-1">
+                    <p className="text-[15px] text-uber-gray-500 leading-[1.7] mb-8 flex-1 font-light">
                       {card.desc}
                     </p>
 
                     <Link
                       href={card.link}
-                      className="text-[15px] font-semibold text-rubicon-teal-accent hover:text-rubicon-teal underline underline-offset-4 decoration-rubicon-teal-accent/30 hover:decoration-rubicon-teal transition-colors inline-flex items-center gap-1"
+                      className="text-[14px] font-medium text-rubicon-teal hover:text-rubicon-teal-mid transition-colors inline-flex items-center gap-2 group"
                     >
                       {card.linkText}
-                      <ArrowRight size={16} />
+                      <ArrowRight size={16} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </motion.div>
                 );
@@ -400,7 +356,7 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 5 — EXPERT GUIDANCE
+          SECTION 5 — COMPLIANCE AUDIT TOOL CTA
           White background, 50/50 image-to-text split
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="bg-white py-24 md:py-32 lg:py-40">
@@ -410,42 +366,52 @@ export default function HomePage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={stagger}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
           >
-            {/* Left: Image */}
+            {/* Left: Mock UI */}
             <motion.div
               variants={fadeUp}
-              className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden"
+              className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-rubicon-gray to-white border border-black/[0.04] flex items-center justify-center p-8 shadow-[inset_0_0_80px_rgba(0,0,0,0.02)]"
             >
-              <Image
-                src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop"
-                alt="Workers sorting materials at recycling facility"
-                fill
-                className="object-cover"
-              />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(93,202,165,0.05),transparent_50%)]" />
+              <div className="relative bg-white/80 backdrop-blur-xl rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.06)] w-full max-w-sm p-8 border border-white">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-12 h-12 rounded-full bg-rubicon-teal/5 flex items-center justify-center">
+                    <Search className="w-5 h-5 text-rubicon-teal" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <div className="font-medium text-rubicon-teal text-[15px]">Material Lookup</div>
+                    <div className="text-sm text-uber-gray-400 font-light">Find a disposal center</div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="h-12 bg-rubicon-gray/50 rounded-xl border border-black/[0.04] w-full flex items-center px-4">
+                    <div className="w-1/2 h-2 bg-uber-gray-300/40 rounded-full" />
+                  </div>
+                  <div className="h-12 bg-rubicon-teal rounded-xl w-full flex items-center justify-center text-white font-medium text-[15px] shadow-[0_8px_16px_rgba(8,80,65,0.15)] hover:shadow-[0_8px_16px_rgba(8,80,65,0.25)] hover:-translate-y-0.5 transition-all cursor-pointer">
+                    Find facility
+                  </div>
+                </div>
+              </div>
             </motion.div>
 
             {/* Right: Text */}
-            <motion.div variants={fadeUp}>
-              <span className="rubicon-overline text-rubicon-teal-accent mb-5 block">
-                EXPERT GUIDANCE
+            <motion.div variants={fadeUp} className="lg:pl-6">
+              <span className="rubicon-overline text-rubicon-teal-accent mb-6 block tracking-[0.15em] text-[11px]">
+                EXPLORE MATERIALS
               </span>
-              <h2 className="text-[32px] md:text-[40px] lg:text-[44px] font-bold text-rubicon-teal leading-[1.1] tracking-[-1px] mb-6">
-                Navigate complex disposal regulations with confidence.
+              <h2 className="text-[32px] md:text-[40px] lg:text-[44px] font-medium text-rubicon-teal leading-[1.1] tracking-[-1px] mb-6">
+                Find exactly what to do with tricky items.
               </h2>
-              <p className="text-[17px] text-uber-gray-600 leading-[1.8] mb-8">
-                Every state has different rules. Every county has different
-                facilities. We cut through the complexity by verifying each
-                location&apos;s accepted materials, operating hours, and fees —
-                so you can dispose of items legally, safely, and without the
-                runaround.
+              <p className="text-[17px] text-uber-gray-500 leading-[1.8] mb-10 font-light">
+                Not sure if your item is hazardous or recyclable? We've mapped out exactly how to safely dispose of electronics, paint, chemicals, and more.
               </p>
               <Link
                 href="/materials"
-                className="rubicon-pill rubicon-pill-outline"
+                className="rubicon-pill rubicon-pill-outline bg-white hover:bg-rubicon-gray"
               >
-                Explore advisory services
-                <ArrowRight size={18} className="ml-2" />
+                View all materials
+                <ArrowRight size={18} strokeWidth={1.5} className="ml-2" />
               </Link>
             </motion.div>
           </motion.div>
@@ -486,7 +452,7 @@ export default function HomePage() {
                         src={post.image}
                         alt={post.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover transition-transform duration-500"
                       />
                     </div>
 
@@ -516,20 +482,20 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 7 — PRE-FOOTER CTA
+          SECTION 7 — NEWSLETTER STRIP
           Deep teal background with large watermark logo
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="relative bg-rubicon-teal py-24 md:py-32 lg:py-40 overflow-hidden">
+      <section className="relative bg-rubicon-teal py-32 md:py-40 lg:py-48 overflow-hidden">
         {/* Watermark Logo — large, low-opacity */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
           <svg
-            width="500"
-            height="500"
+            width="600"
+            height="600"
             viewBox="0 0 32 32"
             fill="none"
-            stroke="rgba(255,255,255,0.04)"
+            stroke="rgba(255,255,255,0.03)"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-[300px] h-[300px] md:w-[500px] md:h-[500px]"
+            className="w-[400px] h-[400px] md:w-[600px] md:h-[600px]"
           >
             <path
               d="M26 12C26 6.477 21.523 2 16 2C10.477 2 6 6.477 6 12C6 19 16 30 16 30C16 30 26 19 26 12Z"
@@ -537,7 +503,7 @@ export default function HomePage() {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <g fill="rgba(255,255,255,0.04)" stroke="none">
+            <g fill="rgba(255,255,255,0.03)" stroke="none">
               <circle cx="11" cy="7" r="1.5" />
               <circle cx="16" cy="7" r="1.5" />
               <circle cx="21" cy="7" r="1.5" />
@@ -557,35 +523,28 @@ export default function HomePage() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={stagger}
-          className="relative z-10 text-center max-w-[600px] mx-auto px-6"
+          className="relative z-10 text-center max-w-[700px] mx-auto px-6"
         >
           <motion.span
             variants={fadeUp}
-            className="rubicon-overline text-white/40 mb-5 block"
+            className="rubicon-overline text-white/40 mb-6 block tracking-[0.2em] text-[11px]"
           >
-            READY TO START?
+            THE DISPOSALGRID NEWSLETTER
           </motion.span>
           <motion.h2
             variants={fadeUp}
-            className="text-[36px] md:text-[48px] font-bold text-white leading-[1.1] tracking-[-1px] mb-6"
+            className="text-[36px] md:text-[48px] font-medium text-white leading-[1.1] tracking-[-1px] mb-6"
           >
-            Take the next step
+            Stay updated on local recycling events.
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="text-[17px] text-white/50 leading-[1.7] mb-10"
+            className="text-[17px] text-white/60 leading-[1.8] mb-12 max-w-[500px] mx-auto font-light"
           >
-            Find verified disposal locations for any material, in any city
-            across the United States.
+            Get notified about free Household Hazardous Waste events, recycling drives, and disposal guides in your county. Free.
           </motion.p>
           <motion.div variants={fadeUp}>
-            <Link
-              href="/search"
-              className="rubicon-pill rubicon-pill-solid text-[16px] px-10 py-4"
-            >
-              <Search size={18} className="mr-2" />
-              Search now
-            </Link>
+            <NewsletterForm />
           </motion.div>
         </motion.div>
       </section>

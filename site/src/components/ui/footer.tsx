@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 
 /* ─── Social Icons ─── */
@@ -72,7 +73,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Hauler Directory", href: "#" },
       { label: "Roll-off Rentals", href: "#" },
-      { label: "Commercial Service", href: "/business" },
     ],
   },
   {
@@ -86,15 +86,12 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Sustainability Hub",
     links: [
-      { label: "Blog", href: "/blog" },
-      { label: "HHW Events", href: "/events" },
-      { label: "Disposal Guides", href: "/guides" },
+      { label: "Disposal Guides & Blog", href: "/blog" },
     ],
   },
   {
     title: "Industries",
     links: [
-      { label: "For Businesses", href: "/business" },
       { label: "Municipalities", href: "#" },
       { label: "Contractors", href: "#" },
     ],
@@ -130,6 +127,7 @@ export interface FooterProps {
 
 export function Footer({ className }: FooterProps) {
   const [email, setEmail] = useState("");
+  const pathname = usePathname();
 
   return (
     <footer className={`bg-rubicon-teal font-rubicon ${className ?? ""}`}>
