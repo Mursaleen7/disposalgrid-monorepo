@@ -2,3 +2,4 @@ supabase==2.3.4
 python-dotenv==1.0.0
 requests==2.31.0
 # OsVault live dependency security check
+# re-scan after OSV structured range & lockfile fix (1798254978)
